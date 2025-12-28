@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefWidth="900" prefHeight="600"
+            xmlns="http://javafx.com/javafx/20"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.airline.LoginController"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <VBox spacing="20" alignment="CENTER"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <Text text="Airline Reservation System"
+              fill="WHITE"
+              style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Username"
+                   maxWidth="300"/>
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Password"
+                       maxWidth="300"/>
+
+        <Button text="Login"
+                onAction="#handleLogin"
+                style="-fx-background-color: #ff9800; -fx-text-fill: white; -fx-font-size: 14px;"
+                maxWidth="300"/>
+
+
+        <Hyperlink text="New user? Sign up"
+                   textFill="WHITE"/>
+
+    </VBox>
+</AnchorPane>

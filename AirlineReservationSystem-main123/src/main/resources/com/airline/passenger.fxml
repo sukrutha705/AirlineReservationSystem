@@ -1,0 +1,33 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.airline.PassengerController">
+
+    <center>
+        <VBox spacing="15" alignment="CENTER">
+            <padding>
+                <Insets top="30" bottom="30" left="30" right="30"/>
+            </padding>
+
+            <Label text="Passenger Details"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="nameField" promptText="Passenger Name"/>
+            <TextField fx:id="ageField" promptText="Age"/>
+            <ComboBox fx:id="genderBox" promptText="Gender"/>
+            <TextField fx:id="idField" promptText="Passport / ID Number"/>
+            <TextField fx:id="phoneField" promptText="Contact Number"/>
+
+            <Button text="Confirm Booking"
+                    onAction="#confirmBooking"
+                    style="-fx-background-color: #2ECC71; -fx-text-fill: white; -fx-font-size: 15px;"/>
+        </VBox>
+    </center>
+
+</BorderPane>

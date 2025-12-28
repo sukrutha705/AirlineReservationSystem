@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.airline.BookingHistoryController"
+            style="-fx-background-color: #F5F7FA;">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox spacing="15"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: linear-gradient(to right, #0F2027, #203A43, #2C5364);">
+            <padding>
+                <Insets top="12" bottom="12" left="20" right="20"/>
+            </padding>
+
+            <Button text="← Back"
+                    onAction="#handleBack"
+                    style="-fx-background-color: #FF6B35;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;"/>
+
+            <Label text="Booking History"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 20px;
+                          -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- TABLE -->
+    <center>
+        <TableView fx:id="historyTable">
+            <columns>
+                <TableColumn fx:id="colPNR" text="PNR"/>
+                <TableColumn fx:id="colFlight" text="Flight"/>
+                <TableColumn fx:id="colSeat" text="Seat"/>
+                <TableColumn fx:id="colPassenger" text="Passenger"/>
+                <TableColumn fx:id="colTime" text="Time"/>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>

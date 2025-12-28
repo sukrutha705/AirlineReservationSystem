@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.airline.PrimaryController"
+            style="-fx-background-color: #F5F7FA;">
+
+   <!-- TOP BAR -->
+   <top>
+      <HBox spacing="20" alignment="CENTER_LEFT"
+            style="-fx-background-color: linear-gradient(to right, #0F2027, #203A43, #2C5364);">
+         <padding>
+            <Insets top="15" right="20" bottom="15" left="20"/>
+         </padding>
+
+         <Label text="✈ Airline Reservation System"
+                style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+         <Pane HBox.hgrow="ALWAYS"/>
+
+         <Button text="Logout"
+                 onAction="#handleLogout"
+                 style="-fx-background-color: #FF6B35; -fx-text-fill: white; -fx-font-weight: bold;"/>
+         <Button text="Booking History"
+                 onAction="#handleHistory"/>
+
+      </HBox>
+   </top>
+
+   <!-- CENTER CONTENT -->
+   <center>
+      <VBox spacing="25" alignment="CENTER"
+            style="-fx-font-size: 14px;">
+         <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+         </padding>
+
+         <Label text="Search Flights"
+                style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+
+         <!-- SEARCH GRID -->
+         <GridPane hgap="20" vgap="20" alignment="CENTER">
+
+            <Label text="From:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="fromBox"
+                      promptText="Select Departure City"
+                      prefWidth="220"
+                      GridPane.rowIndex="0"
+                      GridPane.columnIndex="1"/>
+
+            <Label text="To:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="toBox"
+                      promptText="Select Destination City"
+                      prefWidth="220"
+                      GridPane.rowIndex="1"
+                      GridPane.columnIndex="1"/>
+
+            <Label text="Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="datePicker"
+                        prefWidth="220"
+                        GridPane.rowIndex="2"
+                        GridPane.columnIndex="1"/>
+
+            <Label text="Class:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="classBox"
+                      prefWidth="220"
+                      GridPane.rowIndex="3"
+                      GridPane.columnIndex="1"/>
+         </GridPane>
+
+         <Button text="Search Flights"
+                 onAction="#handleSearch"
+                 style="-fx-background-color: #1E88E5;
+                           -fx-text-fill: white;
+                           -fx-font-size: 16px;
+                           -fx-padding: 10 30 10 30;"/>
+
+         <!-- FLIGHT TABLE (unchanged) -->
+         <TableView fx:id="flightTable" prefWidth="720" prefHeight="260">
+            <columns>
+               <TableColumn fx:id="colFlight" text="Flight No"/>
+               <TableColumn fx:id="colFrom" text="From"/>
+               <TableColumn fx:id="colTo" text="To"/>
+               <TableColumn fx:id="colDate" text="Date"/>
+               <TableColumn fx:id="colClass" text="Class"/>
+               <TableColumn fx:id="colPrice" text="Price (₹)"/>
+            </columns>
+         </TableView>
+
+         <Button text="Select Flight and Choose Seat"
+                 onAction="#handleBook"
+                 style="-fx-background-color: #43A047;
+               -fx-text-fill: white;
+               -fx-font-size: 15px;
+               -fx-font-weight: bold;
+               -fx-padding: 10 25 10 25;"/>
+      </VBox>
+   </center>
+
+</BorderPane>

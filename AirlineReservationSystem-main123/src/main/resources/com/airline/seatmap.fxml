@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.airline.SeatMapController"
+            style="-fx-background-color: #F5F7FA;">
+
+    <top>
+        <VBox alignment="CENTER" spacing="8">
+            <padding>
+                <Insets top="20"/>
+            </padding>
+
+            <Label text="Select Seat"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <!-- LEGEND -->
+            <HBox spacing="20" alignment="CENTER">
+                <Label text="W - Window" style="-fx-text-fill: #1976D2;"/>
+                <Label text="M - Middle" style="-fx-text-fill: #F9A825;"/>
+                <Label text="A - Aisle"  style="-fx-text-fill: #2E7D32;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <GridPane fx:id="seatGrid"
+                  alignment="CENTER"
+                  hgap="12"
+                  vgap="12"/>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER">
+            <padding>
+                <Insets bottom="20"/>
+            </padding>
+
+            <Button text="Confirm Seat"
+                    onAction="#handleConfirmSeat"
+                    prefWidth="200"
+                    prefHeight="40"
+                    style="-fx-background-color: #1E88E5;
+                           -fx-text-fill: white;
+                           -fx-font-size: 15px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 20;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.airline.TicketController"
+            style="-fx-background-color: #F5F7FA;">
+
+    <center>
+        <VBox spacing="20"
+              alignment="CENTER"
+              prefWidth="460"
+              style="-fx-background-color: white;
+             -fx-background-radius: 18;
+             -fx-padding: 30;
+             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 15, 0, 0, 5);">
+
+            <padding>
+                <Insets top="30" right="40" bottom="30" left="40"/>
+            </padding>
+
+
+            <Label text="✈ AIRLINE BOARDING PASS"
+                   style="-fx-font-size: 26px;
+              -fx-font-weight: bold;
+              -fx-text-fill: #1E88E5;"/>
+            <Label text="AIRLINE RESERVATION SYSTEM"
+                   style="-fx-font-size: 14px;
+              -fx-text-fill: #555;"/>
+            <Label fx:id="bookingIdLabel"
+                   style="-fx-font-size: 13px;
+              -fx-text-fill: #555;
+              -fx-font-weight: bold;"/>
+
+
+            <Separator/>
+
+            <Label fx:id="flightNoLabel"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="routeLabel"
+                   style="-fx-font-size: 14px;"/>
+
+            <Label fx:id="dateLabel"
+                   style="-fx-font-size: 14px;"/>
+
+            <Label fx:id="classLabel"
+                   style="-fx-font-size: 14px;"/>
+
+            <Label fx:id="seatLabel"
+                   style="-fx-font-size: 14px;"/>
+
+            <Label fx:id="priceLabel"
+                   style="-fx-font-size: 16px;
+              -fx-font-weight: bold;
+              -fx-text-fill: #2E7D32;"/>
+
+
+
+
+            <Separator/>
+
+
+
+
+            <Button text="Finish"
+                    onAction="#handleFinish"
+                    prefWidth="180"
+                    prefHeight="42"
+                    style="-fx-background-color: linear-gradient(to right, #1E88E5, #1565C0);
+               -fx-text-fill: white;
+               -fx-font-size: 15px;
+               -fx-font-weight: bold;
+               -fx-background-radius: 20;"/>
+
+
+
+        </VBox>
+    </center>
+
+</BorderPane>
